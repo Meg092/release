@@ -1,7 +1,10 @@
 import 'package:emotional_release/db_emotional/db_emotional.dart';
+import 'package:emotional_release/pages/emotional_decompose/emotional_decompose_binding.dart';
+import 'package:emotional_release/pages/emotional_decompose/emotional_decompose_view.dart';
 import 'package:emotional_release/pages/emotional_first/emotional_first_binding.dart';
 import 'package:emotional_release/pages/emotional_first/emotional_first_view.dart';
 import 'package:emotional_release/pages/emotional_second/emotional_second_binding.dart';
+import 'package:emotional_release/pages/emotional_second/emotional_second_filtration.dart';
 import 'package:emotional_release/pages/emotional_second/emotional_second_view.dart';
 import 'package:emotional_release/pages/emotional_tab/emotional_tab_binding.dart';
 import 'package:emotional_release/pages/emotional_tab/emotional_tab_view.dart';
@@ -34,7 +37,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       getPages: Emotional,
-      initialRoute: '/emotionalTab',
+      initialRoute: '/',
       theme: ThemeData(
           useMaterial3: true,
           primaryColor: primaryColor,
@@ -67,8 +70,10 @@ class MyApp extends StatelessWidget {
 }
 
 List<GetPage<dynamic>> Emotional = [
+  GetPage(name: '/', page: () => EmotionalDecomposeView(), binding: EmotionalDecomposeBinding()),
   GetPage(name: '/emotionalTab', page: () => EmotionalTabPage(), binding: EmotionalTabBinding()),
   GetPage(name: '/emotionalFirst', page: () => EmotionalFirstPage(), binding: EmotionalFirstBinding()),
   GetPage(name: '/emotionalSecond', page: () => EmotionalSecondPage(), binding: EmotionalSecondBinding()),
+  GetPage(name: '/emotionalSecondFilter', page: () => EmotionalSecondFiltration()),
   GetPage(name: '/emotionalThird', page: () => EmotionalThirdPage(), binding: EmotionalThirdBinding()),
 ];

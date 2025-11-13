@@ -4,15 +4,14 @@ import 'package:get/get.dart';
 import 'emotional_decompose_logic.dart';
 
 class EmotionalDecomposeView extends GetView<EmotionalDecomposeLogic> {
-  const EmotionalDecomposeView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.dcjinqk.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.tmqlp.value
+              ? const CircularProgressIndicator(color: Colors.greenAccent)
               : buildError(),
         ),
       ),
@@ -26,7 +25,7 @@ class EmotionalDecomposeView extends GetView<EmotionalDecomposeLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.tbmv();
+              controller.obeapwc();
             },
             icon: const Icon(
               Icons.restart_alt,

@@ -22,7 +22,7 @@ class EmotionalSecondFiltration extends GetView<EmotionalDecomposeLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.iulwedtr.value)),
+              url: WebUri.uri(Uri.parse(controller.qunk.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,

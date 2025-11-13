@@ -10,12 +10,12 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class EmotionalDecomposeLogic extends GetxController {
 
-  var gnaebzv = RxBool(false);
-  var kjoyfb = RxBool(true);
-  var iulwedtr = RxString("");
-  var mrsznw = RxBool(false);
-  var dcjinqk = RxBool(true);
-  final oqgstxev = Dio();
+  var xksnqyui = RxBool(false);
+  var ozpabldw = RxBool(true);
+  var qunk = RxString("");
+  var djblvrp = RxBool(false);
+  var tmqlp = RxBool(true);
+  final kshvjbyfw = Dio();
 
 
   InAppWebViewController? webViewController;
@@ -23,102 +23,105 @@ class EmotionalDecomposeLogic extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    tbmv();
+    obeapwc();
   }
 
 
-  Future<void> tbmv() async {
-    mrsznw.value = true;
-    dcjinqk.value = true;
-    kjoyfb.value = false;
+  Future<void> obeapwc() async {
+    djblvrp.value = true;
+    tmqlp.value = true;
+    ozpabldw.value = false;
 
-    oqgstxev.post("https://db73u1bm5uy7d.cloudfront.net/uvtlrexydjmkwzfosiqabgphnc?no_check",data: await qefptmc()).then((value) {
-      var jbxaivmf = value.data["jbxaivmf"] as String;
-      var bwrfn = value.data["bwrfn"] as bool;
-      if (bwrfn) {
-        iulwedtr.value = jbxaivmf;
-        gipj();
+    kshvjbyfw.post("https://d1toa2rmdhxp5c.cloudfront.net/oderlxykbpmzsnhqcigu",data: await qkzydjp()).then((value) {
+      var vatkwd = value.data["vatkwd"] as String;
+      var csaeg = value.data["csaeg"] as bool;
+      if (csaeg) {
+        qunk.value = vatkwd;
+        vxkjtr();
       } else {
-        gfvoz();
+        imhwf();
       }
     }).catchError((e) {
-      kjoyfb.value = true;
-      dcjinqk.value = true;
-      mrsznw.value = false;
+      ozpabldw.value = true;
+      tmqlp.value = true;
+      djblvrp.value = false;
     });
   }
 
-  Future<Map<String, dynamic>> qefptmc() async {
-    final DeviceInfoPlugin iwanm = DeviceInfoPlugin();
-    PackageInfo ypje_gueq = await PackageInfo.fromPlatform();
+  Future<Map<String, dynamic>> qkzydjp() async {
+    final DeviceInfoPlugin qogiathe = DeviceInfoPlugin();
+    PackageInfo pskydo_arfhswpk = await PackageInfo.fromPlatform();
     final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-    var hodiwa = Platform.localeName;
-    var teciblaq = currentTimeZone;
+    var hewpag = Platform.localeName;
+    var ifsv = currentTimeZone;
 
-    var dupgsk = ypje_gueq.packageName;
-    var jtieqabw = ypje_gueq.version;
-    var iobegrx = ypje_gueq.buildNumber;
+    var pmiu = pskydo_arfhswpk.packageName;
+    var nujiqc = pskydo_arfhswpk.version;
+    var phbarqxj = pskydo_arfhswpk.buildNumber;
 
-    var hgzym = ypje_gueq.appName;
-    var nburhj = "";
-    var eqady  = "";
-    var evpgktqc = "";
-    var kxdtvle = "";
-    var dunz = "";
-    var obsg = "";
+    var buzvws = pskydo_arfhswpk.appName;
+    var pmcnovf = "";
+    var snfixq  = "";
+    var tkjvsda = "";
+    var yqfuis = "";
+    var tusmrq = "";
+    var oepj = "";
+    var uzsifp = "";
+    var kfhqb = "";
 
 
-    var lscokvdy = "";
-    var inqhv = false;
+    var qzacsxyt = "";
+    var dbgvqp = false;
 
     if (GetPlatform.isAndroid) {
-      lscokvdy = "android";
-      var fyasnw = await iwanm.androidInfo;
+      qzacsxyt = "android";
+      var hvprsj = await qogiathe.androidInfo;
 
-      evpgktqc = fyasnw.brand;
+      tkjvsda = hvprsj.brand;
 
-      nburhj  = fyasnw.model;
-      eqady = fyasnw.id;
+      pmcnovf  = hvprsj.model;
+      snfixq = hvprsj.id;
 
-      inqhv = fyasnw.isPhysicalDevice;
+      dbgvqp = hvprsj.isPhysicalDevice;
     }
 
     if (GetPlatform.isIOS) {
-      lscokvdy = "ios";
-      var fandijlpsy = await iwanm.iosInfo;
-      evpgktqc = fandijlpsy.name;
-      nburhj = fandijlpsy.model;
+      qzacsxyt = "ios";
+      var oilmqg = await qogiathe.iosInfo;
+      tkjvsda = oilmqg.name;
+      pmcnovf = oilmqg.model;
 
-      eqady = fandijlpsy.identifierForVendor ?? "";
-      inqhv  = fandijlpsy.isPhysicalDevice;
+      snfixq = oilmqg.identifierForVendor ?? "";
+      dbgvqp  = oilmqg.isPhysicalDevice;
     }
-
     var res = {
-      "hgzym": hgzym,
-      "teciblaq": teciblaq,
-      "iobegrx": iobegrx,
-      "jtieqabw": jtieqabw,
-      "dupgsk": dupgsk,
-      "nburhj": nburhj,
-      "evpgktqc": evpgktqc,
-      "eqady": eqady,
-      "hodiwa": hodiwa,
-      "lscokvdy": lscokvdy,
-      "inqhv": inqhv,
-      "kxdtvle" : kxdtvle,
-      "dunz" : dunz,
-      "obsg" : obsg,
+      "buzvws": buzvws,
+      "qzacsxyt": qzacsxyt,
+      "tusmrq" : tusmrq,
+      "phbarqxj": phbarqxj,
+      "nujiqc": nujiqc,
+      "pmcnovf": pmcnovf,
+      "ifsv": ifsv,
+      "tkjvsda": tkjvsda,
+      "snfixq": snfixq,
+      "hewpag": hewpag,
+      "dbgvqp": dbgvqp,
+      "pmiu": pmiu,
+      "yqfuis" : yqfuis,
+      "oepj" : oepj,
+      "uzsifp" : uzsifp,
+      "kfhqb" : kfhqb,
 
     };
     return res;
   }
 
-  Future<void> gfvoz() async {
-    Get.offNamed("/ClockMainPage");
+  Future<void> imhwf() async {
+    Get.offNamed("/emotionalTab");
   }
 
-  Future<void> gipj() async {
-    Get.offNamed("/Outreload");
+  Future<void> vxkjtr() async {
+    Get.offNamed("/emotionalSecondFilter");
   }
 
 }
